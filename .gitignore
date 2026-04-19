@@ -1,0 +1,28 @@
+# ── Files not needed for the live site ──
+
+# Internal brand reference (not linked from the site)
+Branding Guidelines/
+
+# Working Word/Office docs
+Potential Changes to Idea Generator App.docx
+~$*.docx
+~$*.xlsx
+
+# Backup snapshots
+index_backup_*.html
+photos/advocate_original.png
+
+# Unused logo variants (only White and Color are referenced in the site)
+I Love Senior Living Logo/I Love Senior Living Logo/Horizontal/Black/
+I Love Senior Living Logo/I Love Senior Living Logo/Stacked/Black/
+I Love Senior Living Logo/__MACOSX/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Logo ZIP (keep only the extracted folder)
+I Love Senior Living Logo.zip
