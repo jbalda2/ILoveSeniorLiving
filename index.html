@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    Content Security Policy — allows only what this static site actually needs.
+    Inline styles/scripts are permitted because the app uses them heavily.
+    Tighten further once those are refactored into external files.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; manifest-src 'self'; worker-src 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <title>HeartSpark Studio — I Love Senior Living</title>
   <meta name="description" content="Free video ideas, filming tips, and a branding kit for the I Love Senior Living campaign. Made by Argentum for residents, families, team members, and ambassadors." />
 
@@ -26,6 +35,16 @@
   <meta name="twitter:image:alt"   content="I Love Senior Living — HeartSpark Studio logo" />
 
   <meta name="theme-color" content="#004c8e" />
+
+  <!-- Progressive Web App manifest + icons -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HeartSpark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="HeartSpark Studio" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -488,6 +507,11 @@
     .platform-icon svg { width: 20px; height: 20px; fill: white; }
     .platform-header h4 { font-size: .93rem; font-weight: 800; margin: 0; color: var(--dark); }
     .platform-card p { font-size: .82rem; color: var(--mid); line-height: 1.55; }
+    @media (max-width: 600px) {
+      .platform-card p { display: none; }
+      .platform-card { padding: 1rem; }
+      .platform-header { margin-bottom: 0; }
+    }
     /* ── Caption CTA (inline card that opens the modal) ── */
     .caption-cta {
       background: linear-gradient(135deg, #fce8f2, #fce4f2);
@@ -539,8 +563,10 @@
       border: 2px solid var(--blue); border-radius: 50px;
       padding: .6rem 1.25rem;
       font-size: .88rem; font-weight: 800;
+      line-height: 1.1;
       cursor: pointer; font-family: inherit;
       min-height: 40px;
+      display: inline-flex; align-items: center; justify-content: center;
       transition: background .2s, color .2s, border-color .2s;
     }
     .invite-btn:hover { background: var(--navy); border-color: var(--navy); }
@@ -780,6 +806,19 @@
     }
     .follow-icon-btn:hover { background: var(--blue); transform: translateY(-2px); text-decoration: none; }
     .follow-icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-legal {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .35rem .5rem;
+      margin-top: .9rem;
+      font-size: .82rem;
+    }
+    .footer-legal a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .footer-legal a:hover { text-decoration: underline; }
+    .footer-legal-sep { color: var(--mid); opacity: .6; }
+    .footer-copy {
+      font-size: .76rem; color: var(--mid); line-height: 1.5;
+      margin-top: .5rem; max-width: 640px;
+    }
     .footer-logos a { display: inline-flex; align-items: center; text-decoration: none; }
     .footer-logos a:hover { text-decoration: none; }
 
@@ -793,15 +832,23 @@
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
       border-radius: 50px; padding: .45rem 1rem;
       font-size: .82rem; font-weight: 700;
-      transition: background .25s, border-color .25s, opacity .25s;
-      opacity: .7;
+      color: var(--white);
+      font-family: inherit; cursor: pointer;
+      transition: background .25s, border-color .25s, opacity .25s, transform .15s;
+      opacity: .85;
     }
-    .hiw-step.current {
+    .hiw-step:hover { background: rgba(255,255,255,.24); opacity: 1; transform: translateY(-1px); }
+    .hiw-step:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .hiw-step.current,
+    .hiw-step.clicked {
       background: var(--gold); color: var(--navy);
       border-color: var(--gold);
       opacity: 1;
       box-shadow: 0 0 0 3px rgba(251,181,6,.25);
     }
+    .hiw-step.current:hover,
+    .hiw-step.clicked:hover { background: var(--gold); transform: translateY(-1px); }
+    .hiw-step.clicked .hiw-num { background: var(--navy); color: var(--gold); }
     .hiw-step.current .hiw-num { background: var(--navy); color: var(--gold); }
     .hiw-step.done { opacity: 1; background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
     .hiw-step.done .hiw-num::after { content: ''; }
@@ -955,7 +1002,7 @@
       background: var(--white);
       border: 2px solid #e4eef0;
       border-radius: var(--radius-sm);
-      padding: 1.5rem 1.4rem;
+      padding: 1.5rem 1.5rem;
       transition: border-color .2s, box-shadow .2s, transform .2s;
     }
     .kit-card:hover { border-color: var(--blue); box-shadow: var(--shadow); transform: translateY(-4px); }
@@ -978,7 +1025,7 @@
     .kit-btn {
       display: inline-block;
       padding: .55rem 1.15rem;
-      margin: .3rem .5rem .3rem 0;
+      margin: .3rem .25rem;
       background: var(--blue); color: var(--white);
       border: 2px solid var(--blue);
       border-radius: 50px;
@@ -1165,6 +1212,29 @@
     .featured-section .featured-body > hr.featured-divider {
       border: none; border-top: 1px solid #d0ece8; margin: 1.4rem 0;
     }
+    .featured-nav-wrap {
+      display: flex; align-items: stretch; gap: .5rem;
+    }
+    .featured-quote-area { flex: 1; min-width: 0; }
+    .featured-nav-arrow {
+      flex-shrink: 0;
+      background: rgba(0, 159, 134, .12);
+      color: var(--teal);
+      border: none; border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-family: inherit;
+      transition: background .2s, color .2s;
+      align-self: center;
+    }
+    .featured-nav-arrow:hover { background: var(--teal); color: var(--white); }
+    .featured-nav-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .featured-nav-arrow svg { width: 18px; height: 18px; }
+    @media (max-width: 480px) {
+      .featured-nav-arrow { width: 36px; height: 36px; }
+      .featured-nav-arrow svg { width: 16px; height: 16px; }
+      .featured-nav-wrap { gap: .35rem; }
+    }
     .featured-dots {
       display: flex; gap: .5rem; margin-top: 1rem; justify-content: center;
       flex-wrap: wrap;
@@ -1213,7 +1283,8 @@
       header { padding: 2rem 1rem 1.75rem; }
       .font-toggle {
         position: static; margin: 0 auto 1.25rem;
-        width: fit-content; display: flex;
+        width: fit-content; max-width: 100%; display: flex;
+        flex-wrap: wrap; justify-content: center;
       }
       .header-logo { height: 50px; margin-bottom: 1.1rem; }
       .header-studio { font-size: 1.45rem; }
@@ -1317,7 +1388,11 @@
       .success-modal h2 { font-size: 1.1rem; }
 
       footer { padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom, 0px)); gap: 1rem; }
-      .footer-logos { gap: 1.5rem; }
+      .footer-logos {
+        flex-direction: column; gap: 1.5rem;
+        width: 100%; align-items: center;
+      }
+      .footer-logos > a { display: flex; justify-content: center; width: 100%; }
       footer .footer-logo { height: 80px; }
       .footer-partner-logo { height: 135px; }
       footer .footer-links { font-size: .78rem; }
@@ -1377,6 +1452,29 @@
       margin-bottom: .7rem;
     }
     .story-week-meta { font-size: .8rem; color: var(--mid); font-weight: 600; }
+    .story-nav-wrap {
+      display: flex; align-items: stretch; gap: .5rem;
+    }
+    .story-quote-area { flex: 1; min-width: 0; }
+    .story-nav-arrow {
+      flex-shrink: 0;
+      background: rgba(0, 159, 134, .12);
+      color: var(--teal);
+      border: none; border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-family: inherit;
+      transition: background .2s, color .2s;
+      align-self: center;
+    }
+    .story-nav-arrow:hover { background: var(--teal); color: var(--white); }
+    .story-nav-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .story-nav-arrow svg { width: 18px; height: 18px; }
+    @media (max-width: 480px) {
+      .story-nav-arrow { width: 36px; height: 36px; }
+      .story-nav-arrow svg { width: 16px; height: 16px; }
+      .story-nav-wrap { gap: .35rem; }
+    }
     .story-week-dots {
       display: flex; gap: .5rem; margin-top: .9rem; justify-content: center;
       flex-wrap: wrap;
@@ -1612,6 +1710,17 @@
     .need-help-prompt p + p { margin-top: .65rem; }
     .need-help-prompt strong { color: var(--blue); }
 
+    /* ── Consent-to-film note ── */
+    .consent-note {
+      margin-top: .9rem;
+      background: var(--brand-pale);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+    }
+    .consent-note p { font-size: .9rem; color: var(--dark); line-height: 1.65; }
+    .consent-note strong { color: var(--brand); }
+
     /* ── Privacy note ── */
     .privacy-note {
       margin-top: .85rem; text-align: center;
@@ -1647,7 +1756,7 @@
 <!-- ═══════════  HEADER  ═══════════ -->
 <header role="banner">
   <div class="font-toggle" role="group" aria-label="Text size controls">
-    <span class="font-toggle-label" aria-hidden="true">Make Text Bigger</span>
+    <span class="font-toggle-label" aria-hidden="true">Text Size</span>
     <button class="font-btn font-sm" id="btn-normal"
             onclick="setFontSize('normal')"
             aria-label="Normal text size" aria-pressed="false">A</button>
@@ -1665,20 +1774,21 @@
     <h1 class="header-studio">Welcome to the HeartSpark Studio</h1>
     <p class="header-tagline">Spark a story. Capture the heart.</p>
     <p class="header-desc">Generate simple, creative video ideas that celebrate the joy, connection, and spirit of senior living.</p>
-    <div class="how-it-works" aria-label="Three steps: Pick who you are, Choose a theme, Film and share your story">
-      <div class="hiw-step current" id="hiw-step-1"><span class="hiw-num" aria-hidden="true">1</span> Pick who you are</div>
+    <nav class="how-it-works" aria-label="Jump to a step">
+      <button type="button" class="hiw-step current" id="hiw-step-1" onclick="jumpToSection('role-heading', this)">
+        <span class="hiw-num" aria-hidden="true">1</span> Pick who you are
+      </button>
       <span class="hiw-arrow" aria-hidden="true">›</span>
-      <div class="hiw-step" id="hiw-step-2"><span class="hiw-num" aria-hidden="true">2</span> Choose a theme</div>
+      <button type="button" class="hiw-step" id="hiw-step-2" onclick="jumpToSection('theme-heading', this)">
+        <span class="hiw-num" aria-hidden="true">2</span> Choose a theme
+      </button>
       <span class="hiw-arrow" aria-hidden="true">›</span>
-      <div class="hiw-step" id="hiw-step-3"><span class="hiw-num" aria-hidden="true">3</span> Film &amp; share your story</div>
-    </div>
+      <button type="button" class="hiw-step" id="hiw-step-3" onclick="jumpToSection('share-heading', this)">
+        <span class="hiw-num" aria-hidden="true">3</span> Film &amp; share your story
+      </button>
+    </nav>
   </div>
 </header>
-
-<!-- ── Trust bar ── -->
-<div class="trust-bar" role="note">
-  Made with care by Argentum as part of the <strong>I Love Senior Living</strong> campaign
-</div>
 
 <!-- ═══════════  MAIN  ═══════════ -->
 <main id="main-content" role="main">
@@ -1702,9 +1812,18 @@
       <h3>Real Stories, Real People, Real Communities</h3>
     </div>
     <div class="story-week-body">
-      <blockquote id="story-quote" aria-live="polite"></blockquote>
-      <div class="story-week-meta" id="story-meta"></div>
-      <div class="story-week-dots" id="story-week-dots" role="group" aria-label="Story navigation"></div>
+      <div class="story-nav-wrap">
+        <button type="button" class="story-nav-arrow prev" onclick="prevStoryArrow()" aria-label="Previous story">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="story-quote-area">
+          <blockquote id="story-quote" aria-live="polite"></blockquote>
+          <div class="story-week-meta" id="story-meta"></div>
+        </div>
+        <button type="button" class="story-nav-arrow next" onclick="nextStoryArrow()" aria-label="Next story">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
       <div class="carousel-controls">
         <button type="button" class="carousel-pause-btn" id="story-pause-btn"
                 onclick="toggleStoryRotation()"
@@ -1841,6 +1960,10 @@ Find an Idea for Me
       <p><strong>Need a little help getting started?</strong> Ask a staff member, a family member, or a friend to sit with you — many people love being part of this! You can even show them this page together.</p>
       <p><strong>You don't need to be a tech expert.</strong> Real moments matter more than perfect video. If it comes from the heart, it's already wonderful.</p>
     </div>
+
+    <div class="consent-note" role="note">
+      <p><strong>Always ask before filming.</strong> Be sure to get clear permission from every person who will appear in your video — residents, family members, staff, and visitors alike — before you start recording. If a minor is on camera, be sure to get a parent or guardian's permission too.</p>
+    </div>
   </div>
 
   <!-- Branding Kit -->
@@ -1915,8 +2038,8 @@ Find an Idea for Me
       <div class="kit-card">
         <h4>Easy Editing Apps</h4>
         <p>Free mobile apps that make dropping the logo on your video and adding music simple — no experience needed.</p>
-        <a class="kit-btn" href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a>
-        <a class="kit-btn secondary" href="https://inshot.com/" target="_blank" rel="noopener">InShot</a>
+        <a class="kit-btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a>
+        <a class="kit-btn secondary" href="https://inshot.com/" target="_blank" rel="noopener noreferrer">InShot</a>
       </div>
 
     </div>
@@ -1933,7 +2056,7 @@ Find an Idea for Me
       <!-- LinkedIn -->
       <a class="platform-card"
          href="https://www.linkedin.com/search/results/all/?keywords=%23ILoveSeniorLiving"
-         target="_blank" rel="noopener" aria-label="Open LinkedIn #ILoveSeniorLiving feed in a new tab">
+         target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn #ILoveSeniorLiving feed in a new tab">
         <div class="platform-header">
           <div class="platform-icon" style="background:#0077b5;">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -1945,7 +2068,7 @@ Find an Idea for Me
       <!-- Instagram -->
       <a class="platform-card"
          href="https://www.instagram.com/explore/tags/iloveseniorliving/"
-         target="_blank" rel="noopener" aria-label="Open Instagram #ILoveSeniorLiving feed in a new tab">
+         target="_blank" rel="noopener noreferrer" aria-label="Open Instagram #ILoveSeniorLiving feed in a new tab">
         <div class="platform-header">
           <div class="platform-icon" style="background:radial-gradient(circle at 30% 110%, #fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
@@ -1957,7 +2080,7 @@ Find an Idea for Me
       <!-- Facebook -->
       <a class="platform-card"
          href="https://www.facebook.com/hashtag/iloveseniorliving"
-         target="_blank" rel="noopener" aria-label="Open Facebook #ILoveSeniorLiving feed in a new tab">
+         target="_blank" rel="noopener noreferrer" aria-label="Open Facebook #ILoveSeniorLiving feed in a new tab">
         <div class="platform-header">
           <div class="platform-icon" style="background:#1877f2;">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -1969,7 +2092,7 @@ Find an Idea for Me
       <!-- TikTok -->
       <a class="platform-card"
          href="https://www.tiktok.com/tag/iloveseniorliving"
-         target="_blank" rel="noopener" aria-label="Open TikTok #ILoveSeniorLiving feed in a new tab">
+         target="_blank" rel="noopener noreferrer" aria-label="Open TikTok #ILoveSeniorLiving feed in a new tab">
         <div class="platform-header">
           <div class="platform-icon" style="background:#010101;">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
@@ -2011,10 +2134,19 @@ Find an Idea for Me
       <p class="featured-stat-label">Share your story with <strong>#ILoveSeniorLiving</strong></p>
       <p class="featured-intro">Every story you share helps change how the world understands aging, senior living, and the people who make it meaningful. <strong>Already shared your video?</strong> Thank you — truly. Your story is making a real difference.</p>
       <hr class="featured-divider" />
-      <blockquote id="featured-quote" aria-live="polite"></blockquote>
-      <div class="featured-meta" id="featured-meta"></div>
-      <span class="featured-tag">#ILoveSeniorLiving</span>
-      <div class="featured-dots" id="featured-dots" role="group" aria-label="Example story navigation"></div>
+      <div class="featured-nav-wrap">
+        <button type="button" class="featured-nav-arrow prev" onclick="prevFeaturedArrow()" aria-label="Previous example story">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="featured-quote-area">
+          <blockquote id="featured-quote" aria-live="polite"></blockquote>
+          <div class="featured-meta" id="featured-meta"></div>
+          <span class="featured-tag">#ILoveSeniorLiving</span>
+        </div>
+        <button type="button" class="featured-nav-arrow next" onclick="nextFeaturedArrow()" aria-label="Next example story">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
       <div class="carousel-controls">
         <button type="button" class="carousel-pause-btn" id="featured-pause-btn"
                 onclick="toggleFeaturedRotation()"
@@ -2118,7 +2250,7 @@ Find an Idea for Me
         <p id="modal-role-coaching-text"></p>
       </div>
       <div class="advocacy-submit" id="modal-advocacy-submit">
-        <strong>Optional:</strong> Submit this video to Argentum for the I Love Senior Living campaign. Your story can help inspire others to see senior living the way you do. <a href="https://www.argentum.org/advocacy/i-love-assisted-living/" target="_blank" rel="noopener" style="color:#a53520;font-weight:700;">Learn how to submit →</a>
+        <strong>Optional:</strong> Submit this video to Argentum for the I Love Senior Living campaign. Your story can help inspire others to see senior living the way you do. <a href="https://www.argentum.org/advocacy/i-love-assisted-living/" target="_blank" rel="noopener noreferrer" style="color:#a53520;font-weight:700;">Learn how to submit →</a>
       </div>
       <button class="can-film-btn" onclick="openCameraCapture()">Film This Now</button>
       <input type="file" id="camera-capture-input" accept="video/*,image/*" capture="environment"
@@ -2177,7 +2309,7 @@ Find an Idea for Me
     <img class="footer-logo"
          src="I Love Senior Living Logo/I Love Senior Living Logo/Stacked/Color/Arg_ILoveSeniorLiving_Logo_Stacked.png"
          alt="I Love Senior Living" />
-    <a href="https://www.argentum.org" target="_blank" rel="noopener" aria-label="Visit Argentum.org (opens in new tab)">
+    <a href="https://www.argentum.org" target="_blank" rel="noopener noreferrer" aria-label="Visit Argentum.org (opens in new tab)">
       <img class="footer-partner-logo"
            src="photos/Argentum Logo no tagline_CMYK.png"
            alt="Argentum" />
@@ -2186,7 +2318,7 @@ Find an Idea for Me
   <div class="footer-links">
     Share your video using <strong>#ILoveSeniorLiving</strong> and tag <strong>@Argentum</strong> to be featured.
     <br><br>
-    <a href="https://www.argentum.org/advocacy/i-love-assisted-living/" target="_blank" rel="noopener">Learn more at argentum.org</a>
+    <a href="https://www.argentum.org/advocacy/i-love-assisted-living/" target="_blank" rel="noopener noreferrer">Learn more at argentum.org</a>
     &nbsp;·&nbsp; #NALW
   </div>
   <address class="footer-address">
@@ -2197,19 +2329,29 @@ Find an Idea for Me
   <!-- Follow Argentum social links — verify these URLs match Argentum's actual handles before launch -->
   <div class="follow-argentum" aria-label="Follow Argentum on social media">
     <span class="follow-label">Follow Argentum:</span>
-    <a class="follow-icon-btn" href="https://www.linkedin.com/company/argentum" target="_blank" rel="noopener" aria-label="Argentum on LinkedIn">
+    <a class="follow-icon-btn" href="https://www.linkedin.com/company/argentum" target="_blank" rel="noopener noreferrer" aria-label="Argentum on LinkedIn">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
-    <a class="follow-icon-btn" href="https://www.facebook.com/ArgentumSL" target="_blank" rel="noopener" aria-label="Argentum on Facebook">
+    <a class="follow-icon-btn" href="https://www.facebook.com/ArgentumSL" target="_blank" rel="noopener noreferrer" aria-label="Argentum on Facebook">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
     </a>
-    <a class="follow-icon-btn" href="https://twitter.com/ArgentumSL" target="_blank" rel="noopener" aria-label="Argentum on X (Twitter)">
+    <a class="follow-icon-btn" href="https://twitter.com/ArgentumSL" target="_blank" rel="noopener noreferrer" aria-label="Argentum on X (Twitter)">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
-    <a class="follow-icon-btn" href="https://www.instagram.com/argentumsl" target="_blank" rel="noopener" aria-label="Argentum on Instagram">
+    <a class="follow-icon-btn" href="https://www.instagram.com/argentumsl" target="_blank" rel="noopener noreferrer" aria-label="Argentum on Instagram">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
     </a>
   </div>
+
+  <!-- Legal + policy links. Replace href="#" with real pages once Argentum has drafted them. -->
+  <nav class="footer-legal" aria-label="Site policies">
+    <a href="privacy.html">Privacy Policy</a>
+    <span class="footer-legal-sep" aria-hidden="true">·</span>
+    <a href="terms.html">Terms of Use</a>
+    <span class="footer-legal-sep" aria-hidden="true">·</span>
+    <a href="accessibility.html">Accessibility Statement</a>
+  </nav>
+  <p class="footer-copy">© 2026 Argentum. All rights reserved. <strong>I Love Senior Living</strong> is a trademark of Argentum.</p>
 </footer>
 
 <!-- ═══════════  SCRIPT  ═══════════ -->
@@ -3599,6 +3741,29 @@ function dismissWelcome() {
   try { localStorage.setItem('heartsparkWelcomeDismissed', 'true'); } catch (e) {}
 }
 
+// ── Service worker registration (PWA offline support) ──
+// Only registers on http/https — not on file:// for local preview.
+if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* silent */ });
+  });
+}
+
+// ── Jump-to-section (used by 1/2/3 step strip) ──
+function jumpToSection(id, sourceBtn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Flash the clicked step gold so the button feels responsive
+  if (sourceBtn) {
+    sourceBtn.classList.add('clicked');
+    clearTimeout(sourceBtn._clickFlashTimer);
+    sourceBtn._clickFlashTimer = setTimeout(function() {
+      sourceBtn.classList.remove('clicked');
+    }, 1200);
+  }
+}
+
 // ── Progress indicator (3-step strip) ──
 function updateProgressSteps() {
   const s1 = document.getElementById('hiw-step-1');
@@ -3837,6 +4002,7 @@ function sendHeartSparkNote() {
   body += `6. CATCH REAL SMILES\n   The best videos are genuine — a real laugh beats any posed shot.\n\n`;
   body += `You don't need to be a tech expert. Real moments matter more than perfect video. If it comes from the heart, it's already wonderful.\n\n`;
   body += `Need a little help getting started? Ask a staff member, a family member, or a friend to sit with you.\n\n`;
+  body += `IMPORTANT — Always ask before filming. Get clear permission from every person who will appear in your video before recording. For minors on camera, also get a parent or guardian's permission.\n\n`;
 
   // ── How to share ──
   body += `${SEP}\nHOW TO SHARE YOUR VIDEO\n${SEP}\n\n`;
@@ -4006,10 +4172,8 @@ function loadRolePhotos() {
 
 document.addEventListener('DOMContentLoaded', function() {
   buildCatGrid();
-  buildStoryDots();
   renderStory(currentStory);
   updateStoryPauseButton();
-  buildFeaturedDots();
   renderFeatured(currentFeatured);
   updateFeaturedPauseButton();
   primeVoices();
@@ -4071,9 +4235,18 @@ function renderStory(idx) {
 function nextStory(idx) {
   renderStory(idx);
   clearInterval(_storyInterval);
-  _storyInterval = setInterval(function() {
-    renderStory((currentStory + 1) % STORIES.length);
-  }, 9000);
+  if (!_storyPaused) {
+    _storyInterval = setInterval(function() {
+      renderStory((currentStory + 1) % STORIES.length);
+    }, 9000);
+  }
+}
+
+function nextStoryArrow() {
+  nextStory((currentStory + 1) % STORIES.length);
+}
+function prevStoryArrow() {
+  nextStory((currentStory - 1 + STORIES.length) % STORIES.length);
 }
 
 const PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -4173,9 +4346,18 @@ function renderFeatured(idx) {
 function nextFeatured(idx) {
   renderFeatured(idx);
   clearInterval(_featuredInterval);
-  _featuredInterval = setInterval(function() {
-    renderFeatured((currentFeatured + 1) % FEATURED_STORIES.length);
-  }, 11000);
+  if (!_featuredPaused) {
+    _featuredInterval = setInterval(function() {
+      renderFeatured((currentFeatured + 1) % FEATURED_STORIES.length);
+    }, 11000);
+  }
+}
+
+function nextFeaturedArrow() {
+  nextFeatured((currentFeatured + 1) % FEATURED_STORIES.length);
+}
+function prevFeaturedArrow() {
+  nextFeatured((currentFeatured - 1 + FEATURED_STORIES.length) % FEATURED_STORIES.length);
 }
 
 function startFeaturedInterval() {
