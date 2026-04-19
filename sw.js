@@ -1,7 +1,7 @@
 // HeartSpark Studio — service worker
 // Bump CACHE_VERSION any time you ship site changes you want installed users to pick up.
 
-const CACHE_VERSION = 'heartspark-v1';
+const CACHE_VERSION = 'heartspark-v4';
 
 // Resources to pre-cache on install. Others are cached on first use.
 const CORE_ASSETS = [
