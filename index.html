@@ -1066,11 +1066,24 @@
     }
     @media (max-width: 600px) {
       .kit-logo-group {
-        grid-template-columns: 1fr 1fr;
-        column-gap: .5rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: .4rem;
       }
       .kit-logo-label { grid-column: 1 / -1; margin-bottom: -.1rem; }
-      .kit-variant .kit-btn { min-width: 0; }
+      .kit-variant {
+        gap: .3rem;
+        min-width: 0;
+      }
+      .kit-variant .kit-btn {
+        min-width: 0; flex: 1;
+        padding: .55rem .4rem;
+        font-size: .85rem;
+      }
+      .kit-share-btn { width: 36px; height: 36px; flex-shrink: 0; }
+    }
+    @media (max-width: 380px) {
+      .kit-logo-group { grid-template-columns: 1fr; }
+      .kit-variant .kit-btn { flex: 1; }
     }
     .kit-share-btn {
       background: var(--white); color: var(--blue);
@@ -1089,6 +1102,7 @@
     @media (max-width: 600px) {
       .kit-grid { grid-template-columns: 1fr; gap: 1rem; }
       .branding-kit-section { padding: 1.5rem 1.25rem; }
+      .kit-card { padding: 1.25rem 1rem; min-width: 0; }
     }
 
     /* ── Save-to-note button in modal ── */
