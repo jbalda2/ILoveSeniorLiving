@@ -26,3 +26,14 @@ desktop.ini
 
 # Logo ZIP (keep only the extracted folder)
 I Love Senior Living Logo.zip
+
+# Video build (2026-11-14): keep the PowerPoint source and the build scripts; the rest is regenerated
+# from them or is licensed media (the music track), so it stays on disk only.
+I Love SL Video/build/notes/
+I Love SL Video/build/slides/
+I Love SL Video/build/audio/
+I Love SL Video/build/segments/
+I Love SL Video/*.mp4
+I Love SL Video/*.mp3
+# Unused logo variant (not referenced by the site)
+photos/Argentum Logo_white no tagline2.png
